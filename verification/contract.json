@@ -2,7 +2,7 @@
   "scope": "纯 K Vorbis 标识头校验器，验证 vorbis 签名、声道数、采样率与 2 的幂块尺寸关系(64<=bs0<=bs1<=8192)。",
   "domain": "块尺寸(bs0,bs1)、声道数与头标志共 24 组 Vorbis 验证。",
   "mutant": [
-    "    if !core::valid_bs(req.bs0) || !core::valid_bs(req.bs1) || req.bs0 > req.bs1 {",
-    "    if !core::valid_bs(req.bs0) || !core::valid_bs(req.bs1) {"
+    "    if !audio_vorbis_core::valid_bs(req.bs0) || !audio_vorbis_core::valid_bs(req.bs1) || req.bs0 > req.bs1 {",
+    "    if !audio_vorbis_core::valid_bs(req.bs0) || !audio_vorbis_core::valid_bs(req.bs1) {"
   ]
 }

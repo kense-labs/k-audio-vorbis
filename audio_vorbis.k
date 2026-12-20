@@ -1,7 +1,7 @@
 namespace audio_vorbis;
 
 import std;
-import .internal.core;
+import .internal.audio_vorbis_core;
 
 struct VorbisIdent {
     header_ok:   bool = true,
@@ -33,7 +33,7 @@ fn decode_audio(req: VorbisIdent&) -> VorbisInfo {
     if req.channels <= 0 || req.channels > 8 || req.sample_rate <= 0 {
         return VorbisInfo { ok: false, rc: 2, .. };
     }
-    if !core::valid_bs(req.bs0) || !core::valid_bs(req.bs1) || req.bs0 > req.bs1 {
+    if !audio_vorbis_core::valid_bs(req.bs0) || !audio_vorbis_core::valid_bs(req.bs1) || req.bs0 > req.bs1 {
         return VorbisInfo { ok: false, rc: 3, .. };
     }
     return VorbisInfo { ok: true, rc: 0, channels: req.channels, max_window: req.bs1 };
