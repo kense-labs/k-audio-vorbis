@@ -18,7 +18,7 @@ struct VorbisInfo {
     max_window: i64  = 0,
 }
 
-fn vorbis_diagnostic(rc: i64) -> const u8[:] {
+inline fn vorbis_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_vorbis_ident_header"; }
     if rc == 2 { return "invalid_channels_or_rate"; }
@@ -26,7 +26,7 @@ fn vorbis_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn decode_audio(req: VorbisIdent&) -> VorbisInfo {
+inline fn decode_audio(req: VorbisIdent&) -> VorbisInfo {
     if !req.header_ok {
         return VorbisInfo { ok: false, rc: 1, .. };
     }
